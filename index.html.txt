@@ -1,0 +1,700 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Rhian Marie ❤️</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Georgia, serif;
+    background: linear-gradient(135deg,#ffe4ed,#ffd1e1,#fff0f5);
+    color: #873653;
+    text-align: center;
+    overflow-x: hidden;
+}
+
+.page {
+    display: none;
+    min-height: 100vh;
+    padding: 35px 15px 55px;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    animation: appear .7s ease;
+}
+
+.page.active {
+    display: flex;
+}
+
+@keyframes appear {
+    from {opacity:0;transform:translateY(25px);}
+    to {opacity:1;transform:translateY(0);}
+}
+
+h1 {
+    color: #b52f66;
+    font-size: 30px;
+}
+
+h2 {
+    color: #bd4777;
+}
+
+p {
+    line-height: 1.8;
+}
+
+.character {
+    font-size: 90px;
+    animation: bounce 2s infinite;
+}
+
+@keyframes bounce {
+    50% {transform:translateY(-12px);}
+}
+
+button {
+    border: none;
+    background: #e96898;
+    color: white;
+    padding: 13px 25px;
+    margin: 9px;
+    border-radius: 30px;
+    font-size: 15px;
+    cursor: pointer;
+    transition: .3s;
+    box-shadow: 0 5px 12px #d77c9b55;
+}
+
+button:hover {
+    transform: scale(1.1);
+    background: #c93d75;
+}
+
+.back {
+    background: #f4afc8;
+    color: #873653;
+}
+
+.card {
+    background: #fff8fa;
+    border: 2px solid #f0b2c8;
+    border-radius: 23px;
+    padding: 22px 15px;
+    width: 145px;
+    min-height: 140px;
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    margin: 9px;
+    cursor: pointer;
+    box-shadow: 0 7px 20px #d88aa355;
+    transition: .3s;
+}
+
+.card:hover {
+    transform: translateY(-10px) rotate(-2deg);
+}
+
+.card span {
+    font-size: 43px;
+    margin-bottom: 12px;
+}
+
+.menu {
+    max-width: 520px;
+}
+
+.paper {
+    background: #fffaf1;
+    color: #68434a;
+    max-width: 520px;
+    width: 94%;
+    padding: 28px;
+    border-radius: 15px;
+    box-shadow: 0 8px 25px #b8758b44;
+    line-height: 1.9;
+}
+
+.flower {
+    font-size: 110px;
+    animation: flower 3s infinite alternate;
+}
+
+@keyframes flower {
+    to {transform:scale(1.12) rotate(5deg);}
+}
+
+.memory img {
+    width: 210px;
+    height: 210px;
+    object-fit: cover;
+    border-radius: 18px;
+    margin: 9px;
+    border: 4px solid white;
+    box-shadow: 0 5px 15px #bd719355;
+}
+
+input {
+    padding: 13px;
+    border-radius: 25px;
+    border: 2px solid #efa4c1;
+    text-align: center;
+    font-size: 15px;
+    max-width: 90%;
+}
+
+.floating {
+    position: fixed;
+    top: -40px;
+    pointer-events: none;
+    z-index: 100;
+    animation: fall linear forwards;
+}
+
+@keyframes fall {
+    to {
+        transform: translateY(110vh) rotate(360deg);
+    }
+}
+
+.small {
+    font-size: 13px;
+    color: #ad6c84;
+}
+
+#popup {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: #5b263c88;
+    z-index: 200;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+.popupbox {
+    background: #fff4f7;
+    padding: 30px;
+    border-radius: 25px;
+    max-width: 380px;
+    width: 100%;
+    animation: appear .4s;
+}
+
+.popupbox h2 {
+    color: #c03b73;
+}
+
+.close {
+    background: #c94b7d;
+}
+
+footer {
+    font-size: 12px;
+    margin-top: 20px;
+    color: #b16d86;
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- WELCOME -->
+<section id="welcome" class="page active">
+
+<div class="character">🐱💕</div>
+
+<p>Something special for someone special...</p>
+
+<h1>Do you want to see your gift?</h1>
+
+<p>Made with love, just for you. 🎀</p>
+
+<button onclick="go('menu')">YES PLEASE ❤️</button>
+
+<button class="back" onclick="go('retry')">NO THANKS</button>
+
+</section>
+
+
+<!-- RETRY -->
+<section id="retry" class="page">
+
+<div class="character">🥺🐱</div>
+
+<h1>Wait! Are you sure?</h1>
+
+<p>My little heart is going to cry. 😭</p>
+
+<button onclick="go('welcome')">Okay, I'll see! 💗</button>
+
+</section>
+
+
+<!-- MENU -->
+<section id="menu" class="page">
+
+<div class="character">🧸🌸</div>
+
+<h1>Made Just For You</h1>
+
+<p>Choose a little surprise, my love.</p>
+
+<div class="menu">
+
+<div class="card" onclick="go('bouquet')">
+<span>💐</span>
+Bouquet
+</div>
+
+<div class="card" onclick="go('memories')">
+<span>📸</span>
+Our Memories
+</div>
+
+<div class="card" onclick="go('letter')">
+<span>💌</span>
+Love Letter
+</div>
+
+<div class="card" onclick="go('future')">
+<span>🎀</span>
+Future Plans
+</div>
+
+<div class="card" onclick="go('reasons')">
+<span>💗</span>
+Reasons I Love You
+</div>
+
+<div class="card" onclick="go('promises')">
+<span>🧸</span>
+My Promises
+</div>
+
+<div class="card" onclick="go('final')">
+<span>🎁</span>
+Final Surprise
+</div>
+
+</div>
+
+<footer>Every little thing here belongs to you. ❤️</footer>
+
+</section>
+
+
+<!-- BOUQUET -->
+<section id="bouquet" class="page">
+
+<h1>A Bouquet Just For You</h1>
+
+<div class="flower">💐</div>
+
+<div class="paper">
+
+<h2>Let Time Take Everything It Wants</h2>
+
+<p>
+I once believed that love was meant to stay,<br>
+Until life took someone I thought would never stray.<br>
+I carried wounds that words could never mend,<br>
+And thought my heart would never love again.
+</p>
+
+<p>
+So I stopped chasing what was meant to be,<br>
+And let the hands of time decide for me.<br>
+Until you came, so quietly, so true,<br>
+And made me see what love could really do.
+</p>
+
+<p>
+You saw the scars I tried to keep unseen,<br>
+The broken parts behind the things I'd been.<br>
+Yet you embraced the man I used to hide,<br>
+And chose to stay, instead of saying goodbye.
+</p>
+
+<p>
+Now I understand why love had to wait,<br>
+Why every loss became a part of fate.<br>
+For every road that led me through the pain,<br>
+Was leading me to find you in the end.
+</p>
+
+<p>
+So let time take the things I cannot keep,<br>
+The tears, the past, the memories buried deep.<br>
+For if my broken roads could lead to you,<br>
+I'd walk them all again, if I had to.
+</p>
+
+<p><strong>With love, Erwin ❤️</strong></p>
+
+</div>
+
+<button onclick="go('menu')">BACK HOME 🏠</button>
+
+</section>
+
+
+<!-- MEMORIES -->
+<section id="memories" class="page">
+
+<div class="character">📸🐰</div>
+
+<h1>Our Captured Memories</h1>
+
+<p>Every picture holds a beautiful story.</p>
+
+<div class="memory" id="photos">
+<p class="small">Our beautiful memories will appear here. ❤️</p>
+</div>
+
+<div class="paper">
+<p>Choose your favorite pictures of us.</p>
+
+<input type="file" accept="image/*" multiple
+onchange="addPhotos(event)">
+</div>
+
+<button class="back" onclick="go('menu')">BACK HOME 🏠</button>
+
+</section>
+
+
+<!-- LOVE LETTER -->
+<section id="letter" class="page">
+
+<div class="character">💌🐻</div>
+
+<h1>A Letter For You</h1>
+
+<div class="paper">
+
+<h2>My Love, Rhian Marie,</h2>
+
+<p>
+I feel so lucky to walk through life with you by my side. Even the smallest moments become special when I'm with you. You make my ordinary days feel meaningful, and your presence gives me reasons to smile even on difficult days.
+</p>
+
+<p>
+Thank you for accepting me, even the parts of myself that I sometimes struggle to understand. Sana hindi ka magsawa sa pag-intindi sa akin, lalo na sa mga panahong hindi ako madaling unawain. Alam kong hindi ako palaging mabuting boyfriend, at marami pa akong kailangang matutunan. But I promise to keep improving, not just for myself, but also for us.
+</p>
+
+<p>
+I hope you never give up on your dreams. Sana matupad mo lahat ng bagay na matagal mo nang hinihiling. Andito lang ako palagi, cheering for you, supporting you, and reminding you that you are capable of achieving great things.
+</p>
+
+<p>
+I may not be able to give you everything you deserve right now, but I hope I can give you a love that makes you feel valued, respected, and appreciated.
+</p>
+
+<p>
+I hope we continue making beautiful memories together. No matter what challenges come our way, I hope we always choose to understand, forgive, and support each other.
+</p>
+
+<p>
+I love you, Rhian Marie. Thank you for being part of my story.
+</p>
+
+<p>
+With all my love,<br>
+<strong>Erwin ❤️</strong>
+</p>
+
+</div>
+
+<button onclick="go('menu')">BACK HOME 🏠</button>
+
+</section>
+
+
+<!-- FUTURE PLANS -->
+<section id="future" class="page">
+
+<div class="character">🌷🐱</div>
+
+<h1>Our Future Plans</h1>
+
+<p>Little dreams I want to share with you. 💗</p>
+
+<div class="menu">
+
+<div class="card" onclick="showMessage('🏡 Our Little Home','Someday, I hope we can build a peaceful home filled with laughter, love, and beautiful memories.')">
+<span>🏡</span>
+Our Little Home
+</div>
+
+<div class="card" onclick="showMessage('✈️ Adventures','I want to explore beautiful places with you, take pictures, laugh together, and collect memories everywhere we go.')">
+<span>✈️</span>
+Our Adventures
+</div>
+
+<div class="card" onclick="showMessage('🍽️ Simple Dates','Even simple meals and ordinary days become special when I am with you. I want more of those moments.')">
+<span>🍓</span>
+Simple Dates
+</div>
+
+<div class="card" onclick="showMessage('💍 Forever','I hope that as time passes, we continue choosing each other, growing together, and building a future full of love.')">
+<span>💍</span>
+Our Forever
+</div>
+
+<div class="card" onclick="showMessage('🌅 Sunset Together','I want to watch sunsets with you, hold your hand, and appreciate how far we have come together.')">
+<span>🌅</span>
+Sunset Together
+</div>
+
+<div class="card" onclick="showMessage('🎓 Your Dreams','I want to see you achieve your dreams. I will always be here to support and celebrate every achievement.')">
+<span>🎓</span>
+Your Dreams
+</div>
+
+<div class="card" onclick="showMessage('🐻 Little Moments','More hugs, random kisses, silly jokes, and moments that make us smile for no reason.')">
+<span>🐻</span>
+Little Moments
+</div>
+
+<div class="card" onclick="showMessage('🌻 Growing Together','I hope we become better people together, learning from our mistakes and understanding each other more.')">
+<span>🌻</span>
+Growing Together
+</div>
+
+</div>
+
+<button class="back" onclick="go('menu')">BACK HOME 🏠</button>
+
+</section>
+
+
+<!-- REASONS -->
+<section id="reasons" class="page">
+
+<div class="character">🐻💗</div>
+
+<h1>Reasons Why I Love You</h1>
+
+<div class="menu">
+
+<div class="card" onclick="showMessage('Your Smile','Your smile makes even my hardest days feel lighter.')">
+<span>😊</span>
+Your Smile
+</div>
+
+<div class="card" onclick="showMessage('Your Heart','I love how special and wonderful your heart is.')">
+<span>💖</span>
+Your Heart
+</div>
+
+<div class="card" onclick="showMessage('Your Presence','Even doing nothing feels special when you are around.')">
+<span>🌸</span>
+Your Presence
+</div>
+
+<div class="card" onclick="showMessage('Just You','I do not need a perfect reason. I love you simply because you are you.')">
+<span>🥰</span>
+Just You
+</div>
+
+</div>
+
+<button class="back" onclick="go('menu')">BACK HOME 🏠</button>
+
+</section>
+
+
+<!-- PROMISES -->
+<section id="promises" class="page">
+
+<div class="character">🧸🌷</div>
+
+<h1>My Promises To You</h1>
+
+<div class="menu">
+
+<div class="card" onclick="showMessage('I Promise','I will keep learning how to love you better every day.')">
+<span>🤝</span>
+To Understand
+</div>
+
+<div class="card" onclick="showMessage('I Promise','I will support your dreams and celebrate your achievements.')">
+<span>🌟</span>
+To Support You
+</div>
+
+<div class="card" onclick="showMessage('I Promise','I will try my best to communicate and never let pride be bigger than our love.')">
+<span>💬</span>
+To Listen
+</div>
+
+<div class="card" onclick="showMessage('I Promise','I will appreciate the little things and never take your presence for granted.')">
+<span>💐</span>
+To Appreciate
+</div>
+
+</div>
+
+<button class="back" onclick="go('menu')">BACK HOME 🏠</button>
+
+</section>
+
+
+<!-- FINAL -->
+<section id="final" class="page">
+
+<div class="character">🎁🐱💕</div>
+
+<h1>One Last Surprise...</h1>
+
+<p>There is something I want you to know.</p>
+
+<p>Enter your name to unlock it.</p>
+
+<input type="text" id="herName" placeholder="Your name...">
+
+<button onclick="unlock()">UNLOCK MY GIFT 💗</button>
+
+<p id="error"></p>
+
+<div id="surprise" style="display:none">
+
+<h1>I LOVE YOU, RHIAN MARIE! ❤️</h1>
+
+<div style="font-size:65px">🌹💗🌹</div>
+
+<div class="paper">
+
+<p>
+If I could choose someone to walk beside me through this life, I would still choose you.
+</p>
+
+<p>
+Thank you for becoming part of my story. I hope this is only the beginning of many beautiful chapters we will write together.
+</p>
+
+<h2>Always yours, Erwin. ❤️</h2>
+
+</div>
+
+</div>
+
+<button class="back" onclick="go('menu')">BACK HOME 🏠</button>
+
+</section>
+
+
+<!-- POPUP -->
+<div id="popup">
+<div class="popupbox">
+<div style="font-size:45px">💗🐻</div>
+<h2 id="popupTitle"></h2>
+<p id="popupText"></p>
+<button class="close" onclick="closePopup()">CLOSE 💕</button>
+</div>
+</div>
+
+
+<script>
+
+function go(id) {
+
+    document.querySelectorAll('.page').forEach(page => {
+        page.classList.remove('active');
+    });
+
+    document.getElementById(id).classList.add('active');
+
+    window.scrollTo({top:0,behavior:'smooth'});
+}
+
+function showMessage(title,text) {
+
+    document.getElementById('popupTitle').innerHTML=title;
+
+    document.getElementById('popupText').innerHTML=text;
+
+    document.getElementById('popup').style.display='flex';
+}
+
+function closePopup() {
+    document.getElementById('popup').style.display='none';
+}
+
+function unlock() {
+
+    let name=document.getElementById('herName').value.trim().toLowerCase();
+
+    if(name==='rhian marie' || name==='rhian') {
+
+        document.getElementById('surprise').style.display='block';
+
+        document.getElementById('error').innerHTML='';
+
+    } else {
+
+        document.getElementById('error').innerHTML='Try again, my love. 💗';
+
+    }
+}
+
+function addPhotos(event) {
+
+    let container=document.getElementById('photos');
+
+    container.innerHTML='';
+
+    Array.from(event.target.files).forEach(file=>{
+
+        let img=document.createElement('img');
+
+        img.src=URL.createObjectURL(file);
+
+        container.appendChild(img);
+
+    });
+
+}
+
+// FLOATING DECORATIONS
+
+let decorations=['💗','💕','🌸','✨','🦋','🎀'];
+
+setInterval(()=>{
+
+    let item=document.createElement('div');
+
+    item.className='floating';
+
+    item.innerHTML=decorations[Math.floor(Math.random()*decorations.length)];
+
+    item.style.left=Math.random()*100+'vw';
+
+    item.style.fontSize=(15+Math.random()*22)+'px';
+
+    item.style.animationDuration=(4+Math.random()*4)+'s';
+
+    document.body.appendChild(item);
+
+    setTimeout(()=>item.remove(),8000);
+
+},500);
+
+</script>
+
+</body>
+</html>
+```
